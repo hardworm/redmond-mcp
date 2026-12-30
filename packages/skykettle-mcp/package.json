@@ -23,7 +23,7 @@
     "smart-home"
   ],
   "bin": {
-    "skykettle-mcp": "./dist/index.js"
+    "skykettle-mcp": "dist/index.js"
   },
   "main": "./dist/index.js",
   "files": [
