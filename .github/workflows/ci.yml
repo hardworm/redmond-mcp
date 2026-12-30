@@ -11,10 +11,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20 # noble@2 + node-gyp@7 не собираются на Node 22; CI это не мешает: тесты мокируют BLE
+          node-version: 22
           cache: npm
       - name: Install
-        run: npm ci
+        # --ignore-scripts: нативный install-скрипт @stoprocent/noble (node-gyp@7)
+        # несовместим с современными Node; CI не использует BLE-нативный код
+        # (тесты мокируют адаптер), prebuilt-пакеты esbuild/rollup не требуют скриптов.
+        run: npm ci --ignore-scripts
       - name: Lint
         run: npm run lint
       - name: Typecheck

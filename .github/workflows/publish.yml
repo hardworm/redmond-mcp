@@ -1,8 +1,10 @@
 name: Publish to npm (tag v*)
 
-# Публикация через trusted publishing (OIDC): пакет в npm привязан к этому
-# репозиторию и файлу workflow — секрета NPM_TOKEN не нужно.
-# (Bypass-2FA токены npm запрещает для публикации с января 2027.)
+# Деплой по тегу v*: npm publish. Сейчас — секретом NPM_TOKEN (переходный
+# режим, пока на аккаунте npm не включён 2FA/passkey). Цель — trusted
+# publishing (OIDC, без токена): форма Trusted Publisher заполнена, id-token:
+# write уже настроен; после настройки 2FA секрет NPM_TOKEN удаляется и
+# публикация сама пойдёт по OIDC. (Bypass-2FA токены npm запрещает с янв. 2027.)
 
 on:
   push:
@@ -19,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20 # см. комментарий в ci.yml (native-зависимости noble)
+          node-version: 22
           registry-url: "https://registry.npmjs.org"
           cache: npm
         # Переходный режим: пока у аккаунта npm нет 2FA (нужен passkey/security
@@ -31,7 +33,7 @@ jobs:
       - name: npm 11 (trusted publishing из коробки)
         run: npm install -g npm@11
       - name: Install
-        run: npm ci
+        run: npm ci --ignore-scripts # см. комментарий в ci.yml (node-gyp@7 у noble)
       - name: Проверка тега против версии пакета
         run: |
           pkg_version=$(node -p "require('./packages/skykettle-mcp/package.json').version")
@@ -48,5 +50,5 @@ jobs:
         run: npm run test
       - name: Build
         run: npm run build
-      - name: Publish (OIDC, без токена)
+      - name: Publish
         run: npm publish -w @hardworm/skykettle-mcp --provenance --access public
