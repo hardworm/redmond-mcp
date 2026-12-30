@@ -96,6 +96,12 @@
 - [ ] 7.2 Опубликовать `@redmond-mcp/skykettle-mcp` в npm (или установить из
       локального пути через `command: ["node", "/path/to/dist/index.js"]`)
       (npm-публикация отложена; локальный путь задокументирован в README)
-- [ ] 7.3 Финальная проверка в OpenCode: `/mcps` показывает skykettle connected,
+- [x] 7.3 Финальная проверка в OpenCode: `/mcps` показывает skykettle connected,
       сценарий «завари чай» проходит end-to-end на реальном устройстве
-      (зависит от task 3.4)
+      (выполнено 2026-12-31: сервер подключён в ~/.config/opencode/opencode.json
+      (local stdio, node + абсолютный путь dist/index.js, SKYKETTLE_MAC); через
+      MCP-инструменты сессии OpenCode: skykettle_status → READY (33 °C) →
+      skykettle_start_boil preset=boil → «Кипячение запущено» → статус
+      ON/кипячение 45 °C с ростом ~16 °C/мин → чайник вскипел, программа
+      завершилась сама, финальный статус READY (87 °C, targetTemp=0).
+      Подключение освобождено skykettle_disconnect)
