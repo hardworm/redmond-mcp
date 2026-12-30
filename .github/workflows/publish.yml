@@ -1,0 +1,46 @@
+name: Publish to npm (tag v*)
+
+# Публикация через trusted publishing (OIDC): пакет в npm привязан к этому
+# репозиторию и файлу workflow — секрета NPM_TOKEN не нужно.
+# (Bypass-2FA токены npm запрещает для публикации с января 2027.)
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write # OIDC-токен для npm trusted publishing + provenance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: "https://registry.npmjs.org"
+          cache: npm
+      - name: npm 11 (trusted publishing из коробки)
+        run: npm install -g npm@11
+      - name: Install
+        run: npm ci
+      - name: Проверка тега против версии пакета
+        run: |
+          pkg_version=$(node -p "require('./packages/skykettle-mcp/package.json').version")
+          tag="${GITHUB_REF_NAME#v}"
+          if [ "$pkg_version" != "$tag" ]; then
+            echo "::error::Тег ${GITHUB_REF_NAME} не соответствует версии пакета ${pkg_version}"
+            exit 1
+          fi
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm run test
+      - name: Build
+        run: npm run build
+      - name: Publish (OIDC, без токена)
+        run: npm publish -w @hardworm/skykettle-mcp --provenance --access public
