@@ -22,6 +22,12 @@ jobs:
           node-version: 22
           registry-url: "https://registry.npmjs.org"
           cache: npm
+        # Переходный режим: пока у аккаунта npm нет 2FA (нужен passkey/security
+        # key), публикация идёт секретом NPM_TOKEN (granular token). Когда на
+        # npm будет настроен Trusted Publisher — секрет удалить: при пустом
+        # NPM_TOKEN публикация пройдёт по OIDC без токена.
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: npm 11 (trusted publishing из коробки)
         run: npm install -g npm@11
       - name: Install
