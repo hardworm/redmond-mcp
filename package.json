@@ -1,0 +1,16 @@
+{
+  "name": "redmond-mcp",
+  "private": true,
+  "version": "0.1.0",
+  "description": "MCP-серверы для устройств REDMOND (SkyKettle BLE и др.)",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @redmond-mcp/skykettle-mcp",
+    "test": "npm run test -w @redmond-mcp/skykettle-mcp",
+    "lint": "npm run lint -w @redmond-mcp/skykettle-mcp",
+    "typecheck": "npm run typecheck -w @redmond-mcp/skykettle-mcp",
+    "smoke": "node scripts/smoke-mcp.mjs"
+  }
+}

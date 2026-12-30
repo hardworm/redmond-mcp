@@ -1,0 +1,11 @@
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+const MAC = 'EA:1A:DE:27:9C:02';
+const transport = new StdioClientTransport({ command: 'node', args: ['packages/skykettle-mcp/dist/index.js'], env: { ...process.env, SKYKETTLE_MAC: MAC, SKYKETTLE_NAME: 'RK-G', SKYKETTLE_MCP_READ_ONLY: 'true' } });
+const client = new Client({ name: 'st', version: '0.0.1' });
+await client.connect(transport);
+await client.callTool({ name: 'skykettle_connect', arguments: { mac: MAC } });
+const res = await client.callTool({ name: 'skykettle_status', arguments: {} });
+console.log((res.content ?? []).map((c) => c.text).join('\n'));
+await client.close();
+process.exit(0);

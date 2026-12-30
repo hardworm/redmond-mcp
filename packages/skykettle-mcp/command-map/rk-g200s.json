@@ -1,0 +1,92 @@
+{
+  "model": "RK-G200S / RK-G210S (тип MODELS_4 по классификации R4S)",
+  "verified": true,
+  "note": "commandId и схемы payload из reverse-engineering протокола R4S: локальный клон skykettle-ha (ClusterM, v2.8: skykettle.py/kettle_connection.py), github.com/KomX/ESPHome-Ready4Sky, habr.com/ru/articles/412583. Ответ устройства = payload без заголовка [0x55,id,cmd]; ack: 0x01=OK для turnOn/turnOff/setMainMode/setSound/commit, 0x00=OK для setLight/syncTime. SET_MAIN_MODE payload 16 байт (struct 'BxBxxxxxxxxxxBxx'), кадр = 20 байт = ровно MTU(23)-3, пишется ОДНОМ пакетом: R4S-мост не поддерживает long-write/prepare-write (проверено на RK-G200S fw 4.21). Поле boilTimeRaw = 0x80+минуты коррекции времени кипячения; при смене режима берётся из текущего статуса, чтобы не сбрасывать пользовательскую настройку.",
+  "commands": {
+    "getVersion": {
+      "name": "GET_VERSION",
+      "commandId": 1,
+      "verified": true
+    },
+    "syncTime": {
+      "name": "SYNC_TIME",
+      "commandId": 110,
+      "verified": true
+    },
+    "turnOn": {
+      "name": "TURN_ON",
+      "commandId": 3,
+      "verified": true
+    },
+    "stop": {
+      "name": "TURN_OFF",
+      "commandId": 4,
+      "verified": true
+    },
+    "setMainMode": {
+      "name": "SET_MAIN_MODE",
+      "commandId": 5,
+      "verified": true,
+      "payloadFields": {
+        "mode": { "type": "number", "size": 1 },
+        "_pad1": { "type": "pad", "size": 1 },
+        "temperature": { "type": "number", "size": 1 },
+        "_pad2": { "type": "pad", "size": 10 },
+        "boilTimeRaw": { "type": "number", "size": 1 },
+        "_pad3": { "type": "pad", "size": 2 }
+      }
+    },
+    "startBoil": {
+      "name": "SET_MAIN_MODE (boil)",
+      "commandId": 5,
+      "verified": true
+    },
+    "setTemperature": {
+      "name": "SET_MAIN_MODE (heat)",
+      "commandId": 5,
+      "verified": true
+    },
+    "status": {
+      "name": "GET_STATUS",
+      "commandId": 6,
+      "verified": true,
+      "payloadFields": {
+        "mode": { "type": "number", "size": 1 },
+        "_pad1": { "type": "pad", "size": 1 },
+        "targetTemp": { "type": "number", "size": 1 },
+        "_pad2": { "type": "pad", "size": 1 },
+        "soundEnabled": { "type": "bool" },
+        "currentTemp": { "type": "number", "size": 1 },
+        "colorInterval": { "type": "number", "size": 1 },
+        "parentalControl": { "type": "bool" },
+        "isOn": { "type": "bool" },
+        "errorCode": { "type": "number", "size": 1 },
+        "_pad3": { "type": "pad", "size": 3 },
+        "boilTimeRaw": { "type": "number", "size": 1 },
+        "_pad4": { "type": "pad", "size": 2 }
+      }
+    },
+    "setLight": {
+      "name": "SET_LIGHT_SWITCH",
+      "commandId": 55,
+      "verified": true,
+      "payloadFields": {
+        "lightType": { "type": "number", "size": 1 },
+        "lightType2": { "type": "number", "size": 1 },
+        "enabled": { "type": "bool" }
+      }
+    },
+    "setSound": {
+      "name": "SET_SOUND",
+      "commandId": 60,
+      "verified": true,
+      "payloadFields": {
+        "enabled": { "type": "bool" }
+      }
+    }
+  },
+  "reference": {
+    "source": "skykettle.py (v2.8, локальный клон skykettle-ha) — остальные команды MODELS_4, не реализованные в MCP: GET_AUTO_OFF_HOURS=0x30, SET_COLORS=0x32, GET_COLORS=0x33, SET_COLOR_INTERVAL=0x34, GET_LIGHT_SWITCH=0x35, COMMIT_SETTINGS=0x36, IMPULSE_COLOR=0x38, SET_AUTO_OFF_HOURS=0x39, GET_STATS1=0x47, GET_STATS2=0x50, SET_FRESH_WATER=0x51, GET_FRESH_WATER=0x52, SYNC_TIME=0x6E, GET_TIME=0x6F, расписание 0x70-0x74",
+    "flows": "смена режима на лету (kettle_connection.update): если чайник включён — TURN_OFF, пауза 0.2с, SET_MAIN_MODE, TURN_ON; handshake: Auth → GET_VERSION → SYNC_TIME (<ii: unix-время, tz offset>, ack 0x00=OK). Сопряжение: удержание «+» до ответа Auth 0x01, ключ хранится в чайнике (один)."
+  }
+}

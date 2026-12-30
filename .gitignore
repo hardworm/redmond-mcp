@@ -1,0 +1,31 @@
+# Зависимости и сборка
+node_modules/
+dist/
+coverage/
+*.tgz
+*.tsbuildinfo
+*.log
+npm-debug.log*
+
+# Секреты и локальное состояние (pairToken чайника и т. п.)
+.env
+.env.*
+*.state.json
+
+# Реверс-инжиниринг APK: бинарники и декомпилированные артефакты (сотни МБ)
+*.xapk
+*.xapk.jadx
+src_mobile/
+
+# Сторонние клоны (у каждого свой git)
+skykettle-ha/
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Временное
+tmp/
+.cache/

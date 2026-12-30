@@ -1,0 +1,40 @@
+schema: spec-driven
+
+context: |
+  Проект: redmond-mcp — MCP-сервер для управления умным чайником REDMOND SkyKettle
+  (модель RK-G200S и родственные модели серии SkyKettle) по Bluetooth LE с десктопа
+  под управлением Ubuntu 26.04. MCP-сервер подключается к OpenCode как local stdio-сервер
+  по образцу https://github.com/onozaty/redmine-mcp-server (npm-пакет, запускаемый через
+  npx, конфигурация через переменные окружения, фильтр инструментов через allow/deny-паттерны).
+
+  Источник знаний о протоколе — декромпилированное Android-приложение "Ready for Sky"
+  (ru.redmond.app 1.25.1): /home/hardworm/www/redmond-mcp/src_mobile (Java-источники,
+  resources/ru.redmond.app.apk) и Hermes-бандл assets/index.android.bundle
+  (раскодирован через hermes-dec, см. /tmp/opencode/skykettle/bundle.js).
+
+  Ключевые факты протокола (подтверждены в коде приложения):
+  - Транспорт: Nordic UART Service (NUS): сервис 6e400001-b5a3-f393-e0a9-e50e24dcca9e,
+    запись 6e400002-... (RX), уведомления 6e400003-... (TX).
+  - Кадр: [0x55, packageId, commandId, ...payload, 0xAA]; packageId инкрементируется
+    на каждый кадр ((id+1)%256); контрольная сумма отсутствует.
+  - Ответы сопоставляются с запросом по первым 3 байтам (startByte+packageId+commandId),
+    таймаут ожидания ответа — 3000 мс.
+  - Аутентификация: команда Auth (commandId 0xFF) с 8-байтовым pairToken
+    (генерируется клиентом: 8 случайных байт).
+  - Команды устройства (Start/Stop/GetFullProgram/SetFullProgram/SetisSound/...)
+    загружаются из облачной конфигурации устройства (get-v1-devices-configuration, CMS);
+    точные commandId и payload для RK-G200S требуют верификации на устройстве.
+
+  Артефакты OpenSpec (proposal, design, tasks, specs) писать на русском языке,
+  сохраняя стандартные ключевые слова OpenSpec (Requirement, Scenario, WHEN/THEN, SHALL)
+  и идентификаторы сущностей на английском.
+
+rules:
+  proposal:
+    - Указывать, что находится вне scope (out of scope)
+    - Ссылаться на подтверждённые факты протокола из проанализированного приложения
+  tasks:
+    - Разбивать задачи на чанки по 1–3 часа
+    - Включать задачу верификации BLE-протокола на реальном устройстве RK-G200S
+  specs:
+    - Каждый requirement сопровождать минимум одним scenario в формате WHEN/THEN
