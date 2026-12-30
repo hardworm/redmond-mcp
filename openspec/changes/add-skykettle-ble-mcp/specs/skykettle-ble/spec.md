@@ -246,7 +246,7 @@ BOIL_LIGHT, NIGHT_LIGHT, DISCO).
 
 ### Requirement: Интеграция с OpenCode на Ubuntu 26.04
 
-Система SHALL работать как локальный stdio MCP-сервер (`@redmond-mcp/skykettle-mcp`,
+Система SHALL работать как локальный stdio MCP-сервер (`@hardworm/skykettle-mcp`,
 запуск через `npx -y`), который OpenCode подключает через `mcp.servers`
 (`type: "local"`) или `opencode mcp add`. Система SHALL работать на Ubuntu 26.04
 при установленном BlueZ (`bluetooth.service` активен, адаптер виден через
@@ -255,7 +255,7 @@ BOIL_LIGHT, NIGHT_LIGHT, DISCO).
 #### Scenario: Подключение к OpenCode
 
 - **WHEN** в `opencode.json` добавлен сервер `skykettle` типа `local` с командой
-  `npx -y @redmond-mcp/skykettle-mcp` и переменной `SKYKETTLE_MAC`
+  `npx -y @hardworm/skykettle-mcp` и переменной `SKYKETTLE_MAC`
 - **THEN** OpenCode запускает процесс, подключается по stdio и делает доступными
   инструменты `skykettle_*` без ручной аутентификации
 

@@ -20,7 +20,7 @@ stdio-транспорт, запуск через npx, конфигурация 
 
 ## What Changes
 
-- Создаётся новый npm-пакет `@redmond-mcp/skykettle-mcp` (TypeScript, Node.js ≥ 20) —
+- Создаётся новый npm-пакет `@hardworm/skykettle-mcp` (TypeScript, Node.js ≥ 20) —
   MCP-сервер (Model Context Protocol, stdio) для управления чайниками SkyKettle по BLE.
 - BLE-транспорт на `@stoprocent/noble` (актуальный форк noble) поверх BlueZ
   (D-Bus) на Ubuntu 26.04: сканирование, подключение, GATT-discovery,
@@ -42,7 +42,7 @@ stdio-транспорт, запуск через npx, конфигурация 
   `SKYKETTLE_MCP_TOOLS_ALLOW_PATTERN`, `SKYKETTLE_MCP_TOOLS_DENY_PATTERN`,
   `SKYKETTLE_MCP_PAIR_TOKEN` (фиксированный токен вместо случайного).
 - Документация интеграции с OpenCode: `opencode.json` (`mcp.servers`, type `local`)
-  и команда `opencode mcp add skykettle -- npx -y @redmond-mcp/skykettle-mcp`.
+  и команда `opencode mcp add skykettle -- npx -y @hardworm/skykettle-mcp`.
 - Инструкции по подготовке Ubuntu 26.04 (BlueZ, членство в группе bluetooth,
   проверка `bluetoothctl`).
 

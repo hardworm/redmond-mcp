@@ -7,10 +7,10 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build -w @redmond-mcp/skykettle-mcp",
-    "test": "npm run test -w @redmond-mcp/skykettle-mcp",
-    "lint": "npm run lint -w @redmond-mcp/skykettle-mcp",
-    "typecheck": "npm run typecheck -w @redmond-mcp/skykettle-mcp",
+    "build": "npm run build -w @hardworm/skykettle-mcp",
+    "test": "npm run test -w @hardworm/skykettle-mcp",
+    "lint": "npm run lint -w @hardworm/skykettle-mcp",
+    "typecheck": "npm run typecheck -w @hardworm/skykettle-mcp",
     "smoke": "node scripts/smoke-mcp.mjs"
   }
 }

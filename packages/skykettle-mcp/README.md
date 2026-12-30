@@ -1,4 +1,4 @@
-# @redmond-mcp/skykettle-mcp
+# @hardworm/skykettle-mcp
 
 MCP-сервер (stdio) для управления чайниками **REDMOND SkyKettle** (RK-G200S и серия)
 по Bluetooth LE из OpenCode и других MCP-клиентов. Паттерн подключения — как у
@@ -34,7 +34,7 @@ bluetoothctl show   # должен показать контроллер с Powe
 
 ```sh
 # вариант 1: опубликованный пакет
-npx -y @redmond-mcp/skykettle-mcp
+npx -y @hardworm/skykettle-mcp
 
 # вариант 2: из локального клонa репозитория
 git clone <repo> && cd redmond-mcp && npm install && npm run build
@@ -52,7 +52,7 @@ git clone <repo> && cd redmond-mcp && npm install && npm run build
     "servers": {
       "skykettle": {
         "type": "local",
-        "command": ["npx", "-y", "@redmond-mcp/skykettle-mcp"],
+        "command": ["npx", "-y", "@hardworm/skykettle-mcp"],
         "environment": {
           "SKYKETTLE_MAC": "AA:BB:CC:DD:EE:FF",
           "SKYKETTLE_MCP_READ_ONLY": "false"
@@ -67,7 +67,7 @@ git clone <repo> && cd redmond-mcp && npm install && npm run build
 
 ```sh
 opencode mcp add skykettle --env SKYKETTLE_MAC=AA:BB:CC:DD:EE:FF -- \
-  npx -y @redmond-mcp/skykettle-mcp
+  npx -y @hardworm/skykettle-mcp
 # после этого /mcps должен показать skykettle: connected
 ```
 

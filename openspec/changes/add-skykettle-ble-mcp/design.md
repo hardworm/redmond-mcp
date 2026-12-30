@@ -186,7 +186,7 @@ stdio-транспорт, запуск `npx -y @onozaty/redmine-mcp-server`, к�
 env (`REDMINE_URL`, `REDMINE_API_KEY`, `REDMINE_MCP_READ_ONLY`,
 `REDMINE_MCP_TOOLS_ALLOW_PATTERN`/`DENY_PATTERN`), опциональный Docker-режим.
 
-Наш аналог: пакет `@redmond-mcp/skykettle-mcp`, тот же паттерн:
+Наш аналог: пакет `@hardworm/skykettle-mcp`, тот же паттерн:
 
 ```jsonc
 // opencode.json (OpenCode V2, mcp.servers)
@@ -196,7 +196,7 @@ env (`REDMINE_URL`, `REDMINE_API_KEY`, `REDMINE_MCP_READ_ONLY`,
     "servers": {
       "skykettle": {
         "type": "local",
-        "command": ["npx", "-y", "@redmond-mcp/skykettle-mcp"],
+        "command": ["npx", "-y", "@hardworm/skykettle-mcp"],
         "environment": {
           "SKYKETTLE_MAC": "AA:BB:CC:DD:EE:FF",
           "SKYKETTLE_MCP_READ_ONLY": "false"
@@ -211,7 +211,7 @@ env (`REDMINE_URL`, `REDMINE_API_KEY`, `REDMINE_MCP_READ_ONLY`,
 
 ```sh
 opencode mcp add skykettle --env SKYKETTLE_MAC=AA:BB:CC:DD:EE:FF -- \
-  npx -y @redmond-mcp/skykettle-mcp
+  npx -y @hardworm/skykettle-mcp
 ```
 
 OpenCode запускает процесс по stdio и подключается как к обычному локальному MCP-серверу

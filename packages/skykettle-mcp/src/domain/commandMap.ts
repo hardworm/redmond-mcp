@@ -56,7 +56,7 @@ function findPackageRoot(): string {
   for (let i = 0; i < 6; i++) {
     try {
       const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
-      if (pkg.name === '@redmond-mcp/skykettle-mcp') return dir;
+      if (pkg.name === '@hardworm/skykettle-mcp') return dir;
     } catch {
       /* идём выше */
     }

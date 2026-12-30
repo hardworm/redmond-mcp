@@ -85,7 +85,7 @@
 ## 6. Интеграция с OpenCode и документация
 
 - [x] 6.1 Пример `opencode.json` (local MCP-сервер `skykettle`, type `local`,
-      command `npx -y @redmond-mcp/skykettle-mcp`, environment с `SKYKETTLE_MAC`)
+      command `npx -y @hardworm/skykettle-mcp`, environment с `SKYKETTLE_MAC`)
 - [x] 6.2 Инструкция `opencode mcp add skykettle --env ... -- npx -y ...`
 - [x] 6.3 Раздел README «Устранение неполадок»: BlueZ не найден, устройство не
       отвечает (таймауты), требуется pair, права D-Bus
@@ -93,9 +93,15 @@
 ## 7. Релиз
 
 - [x] 7.1 Прогнать полный набор тестов, собрать пакет (tsup)
-- [ ] 7.2 Опубликовать `@redmond-mcp/skykettle-mcp` в npm (или установить из
+- [x] 7.2 Опубликовать `@hardworm/skykettle-mcp` в npm (или установить из
       локального пути через `command: ["node", "/path/to/dist/index.js"]`)
-      (npm-публикация отложена; локальный путь задокументирован в README)
+      (выполнено 2026-12-31: пакет `@hardworm/skykettle-mcp@0.1.0` опубликован
+      (public, npmjs.com/@hardworm/skykettle-mcp); smoke: `npx -y
+      @hardworm/skykettle-mcp` ставится из реестра и запускается. Публикация —
+      granular-токеном с bypass 2FA; с января 2027 npm запрещает прямые
+      публикации такими токенами → следующий релиз переводить на trusted
+      publishing (GitHub Actions OIDC). Изначально задуманный scope
+      @redmond-mcp не использован: организация на npm не создана)
 - [x] 7.3 Финальная проверка в OpenCode: `/mcps` показывает skykettle connected,
       сценарий «завари чай» проходит end-to-end на реальном устройстве
       (выполнено 2026-12-31: сервер подключён в ~/.config/opencode/opencode.json

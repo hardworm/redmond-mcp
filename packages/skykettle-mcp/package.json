@@ -1,9 +1,27 @@
 {
-  "name": "@redmond-mcp/skykettle-mcp",
+  "name": "@hardworm/skykettle-mcp",
   "version": "0.1.0",
   "description": "MCP-сервер (stdio) для управления чайниками REDMOND SkyKettle по Bluetooth LE",
   "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hardworm/redmond-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hardworm/redmond-mcp/issues"
+  },
+  "homepage": "https://github.com/hardworm/redmond-mcp#readme",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "redmond",
+    "skykettle",
+    "kettle",
+    "bluetooth",
+    "ble",
+    "smart-home"
+  ],
   "bin": {
     "skykettle-mcp": "./dist/index.js"
   },
